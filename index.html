@@ -1,0 +1,2003 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="FOCUSGUARD - Smart Screen Break Companion for healthier screen habits."
+    >
+    <meta property="og:title" content="FOCUSGUARD — Smart Screen Break Companion">
+    <meta
+        property="og:description"
+        content="FOCUSGUARD - Smart Screen Break Companion for healthier screen habits."
+    >
+    <meta property="og:type" content="website">
+
+    <title>FOCUSGUARD — Smart Screen Break Companion</title>
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="focusguard_hourly_history.css">
+    <link rel="stylesheet" href="progress-history-colorful.css">
+</head>
+
+<body>
+
+    <!-- =========================================================
+         APPLICATION HEADER
+         ========================================================= -->
+    <header class="app-header" id="app-header">
+
+        <div class="header-brand">
+
+            <a href="#" class="brand-link" aria-label="FOCUSGUARD Home">
+                <span class="brand-icon" aria-hidden="true">👀</span>
+
+                <span class="brand-text">
+                    <strong class="brand-name">FOCUSGUARD</strong>
+                    <span class="brand-tagline">
+                        SMART SCREEN BREAK COMPANION
+                    </span>
+                </span>
+            </a>
+
+        </div>
+
+        <nav class="header-actions" aria-label="Application controls">
+
+            <!-- Dark mode control -->
+            <button
+                type="button"
+                id="theme-toggle-btn"
+                class="icon-btn"
+                aria-label="Toggle dark mode"
+                aria-pressed="false"
+            >
+                <span aria-hidden="true">🌙</span>
+            </button>
+
+            <!-- Settings control -->
+            <button
+                type="button"
+                id="settings-btn"
+                class="icon-btn"
+                aria-label="Open settings"
+                aria-haspopup="dialog"
+                aria-controls="settings-modal"
+                aria-expanded="false"
+            >
+                <span aria-hidden="true">⚙️</span>
+            </button>
+
+        </nav>
+
+    </header>
+
+
+    <!-- =========================================================
+         MAIN APPLICATION
+         ========================================================= -->
+    <main class="app-main">
+
+        <!-- =====================================================
+             HERO / MAIN TIMER SECTION
+             ===================================================== -->
+        <section
+            class="timer-section"
+            id="timer-section"
+            aria-labelledby="timer-section-title"
+        >
+
+            <div class="section-heading focus-session-heading">
+                <p class="eyebrow" id="timer-section-title">
+                    YOUR FOCUS SESSION
+                </p>
+
+                <button
+                    type="button"
+                    id="testing-note-btn"
+                    class="header-note-btn"
+                    aria-haspopup="dialog"
+                    aria-controls="testing-note-modal"
+                    aria-expanded="false"
+                    title="View Testing Note"
+                >
+                    <span class="header-note-icon" aria-hidden="true">
+                        <svg
+                            viewBox="0 0 24 24"
+                            width="14"
+                            height="14"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2.2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        >
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="12" y1="16" x2="12" y2="12"></line>
+                            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                        </svg>
+                    </span>
+                    <span>Note</span>
+                </button>
+            </div>
+
+
+            <!-- Timer card -->
+            <div class="timer-card">
+
+                <!-- Circular progress ring container -->
+                <div
+                    class="progress-ring-container"
+                    id="progress-ring"
+                    role="progressbar"
+                    aria-valuemin="0"
+                    aria-valuemax="100"
+                    aria-valuenow="100"
+                    aria-label="Focus session progress"
+                >
+
+                    <!--
+                        CSS can turn this into a circular progress ring.
+                        JavaScript can later update its progress.
+                    -->
+                    <div class="progress-ring-background"></div>
+
+                    <div class="progress-ring-content">
+
+                        <span
+                            class="timer-mode"
+                            id="timer-mode"
+                        >
+                            FOCUS SESSION
+                        </span>
+
+                        <time
+                            class="timer-value"
+                            id="timer"
+                            datetime="PT20M"
+                            aria-live="polite"
+                        >
+                            20:00
+                        </time>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Current timer status -->
+                <div class="timer-status">
+
+                    <p
+                        class="status-text"
+                        id="timer-status"
+                        aria-live="polite"
+                    >
+                        <span class="status-text-primary">Deep focus starts here.</span>
+                        <span class="status-text-secondary">Your well-being matters too.</span>
+                    </p>
+
+                    <p class="next-break-text">
+                        Next break in
+                        <span id="next-break-time">20:00</span>
+                    </p>
+
+                </div>
+
+
+                <!-- Timer controls -->
+                <div
+                    class="timer-controls"
+                    role="group"
+                    aria-label="Timer controls"
+                >
+
+                    <button
+                        type="button"
+                        id="start-btn"
+                        class="btn btn-primary"
+                    >
+                        <span aria-hidden="true">▶</span>
+                        Start
+                    </button>
+
+                    <button
+                        type="button"
+                        id="pause-btn"
+                        class="btn btn-secondary"
+                    >
+                        <span aria-hidden="true">⏸</span>
+                        Pause
+                    </button>
+
+                    <button
+                        type="button"
+                        id="reset-btn"
+                        class="btn btn-ghost"
+                    >
+                        <span aria-hidden="true">↻</span>
+                        Reset
+                    </button>
+
+                    <button
+                        type="button"
+                        id="take-break-btn"
+                        class="btn btn-break-now"
+                    >
+                        <span aria-hidden="true">☕</span>
+                        Take Break Now
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             DAILY STATISTICS
+             ===================================================== -->
+        <section
+            class="stats-section"
+            id="daily-stats"
+            aria-labelledby="daily-stats-title"
+        >
+
+            <div class="section-heading">
+                <h2 id="daily-stats-title">
+                    Today
+                </h2>
+
+                <p>
+                    Your screen-time wellness overview
+                </p>
+            </div>
+
+
+            <div class="stats-grid">
+
+                <!-- Sessions -->
+                <article class="stat-card">
+
+                    <div class="stat-icon" aria-hidden="true">
+                        🔥
+                    </div>
+
+                    <div class="stat-content">
+
+                        <span class="stat-label">
+                            Sessions
+                        </span>
+
+                        <strong
+                            class="stat-value"
+                            id="sessions-count"
+                        >
+                            0
+                        </strong>
+
+                    </div>
+
+                </article>
+
+
+                <!-- Breaks -->
+                <article class="stat-card">
+
+                    <div class="stat-icon" aria-hidden="true">
+                        👁️
+                    </div>
+
+                    <div class="stat-content">
+
+                        <span class="stat-label">
+                            Breaks Taken
+                        </span>
+
+                        <strong
+                            class="stat-value"
+                            id="breaks-count"
+                        >
+                            0
+                        </strong>
+
+                    </div>
+
+                </article>
+
+
+                <!-- Focus time -->
+                <article class="stat-card">
+
+                    <div class="stat-icon" aria-hidden="true">
+                        ⏱️
+                    </div>
+
+                    <div class="stat-content">
+
+                        <span class="stat-label">
+                            Focus Time
+                        </span>
+
+                        <strong
+                            class="stat-value"
+                            id="focus-minutes"
+                        >
+                            0 min
+                        </strong>
+
+                    </div>
+
+                </article>
+
+
+                <!-- Break adherence -->
+                <article class="stat-card">
+
+                    <div class="stat-icon" aria-hidden="true">
+                        📈
+                    </div>
+
+                    <div class="stat-content">
+
+                        <span class="stat-label">
+                            Break Adherence
+                        </span>
+
+                        <strong
+                            class="stat-value"
+                            id="break-adherence"
+                        >
+                            0%
+                        </strong>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- =====================================================
+             PROGRESS HISTORY
+             ===================================================== -->
+        <section class="history-section card progress-history-card" id="progress-history">
+
+            <div class="card-header">
+
+                <div>
+                    <p class="card-eyebrow section-label">
+                        YOUR JOURNEY
+                    </p>
+
+                    <h2>
+                        📊 Progress History
+                    </h2>
+
+                    <p class="card-description">
+                        Track your focus and break habits over time.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <!-- Graph controls -->
+            <div class="history-controls">
+                <button type="button" class="history-view-filter active" data-view="daily">Daily</button>
+                <button type="button" class="history-view-filter" data-view="hourly">Hourly</button>
+                <button
+                    type="button"
+                    class="history-filter active"
+                    data-range="7"
+                >
+                    7 Days
+                </button>
+
+                <button
+                    type="button"
+                    class="history-filter"
+                    data-range="30"
+                >
+                    30 Days
+                </button>
+
+                <button
+                    type="button"
+                    class="history-filter"
+                    data-range="all"
+                >
+                    All Time
+                </button>
+            </div>
+
+
+            <!-- Graph -->
+            <div class="history-chart-wrapper">
+
+                <canvas id="progress-chart"></canvas>
+
+            </div>
+
+
+            <!-- History table -->
+            <div class="history-table-wrapper">
+
+                <table class="history-table" id="history-table">
+
+                    <thead>
+
+                        <tr>
+                            <th id="history-period-header">Date</th>
+                            <th>Sessions</th>
+                            <th>Breaks</th>
+                            <th>Focus</th>
+                            <th>Adherence</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="history-table-body">
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- =====================================================
+             BREAK FEEDBACK HISTORY
+             ===================================================== -->
+        <section
+            class="feedback-history-section card"
+            id="feedback-history-section"
+            aria-labelledby="feedback-history-title"
+        >
+
+            <div class="card-header">
+
+                <div>
+                    <p class="card-eyebrow">
+                        WELLNESS REFLECTIONS
+                    </p>
+
+                    <h2 id="feedback-history-title">
+                        💬 Break Feedback History
+                    </h2>
+
+                    <p class="card-description">
+                        Review your post-break feelings and feedback analytics across your recent routine.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <!-- Break Feedback History Filters (independent from Progress History) -->
+            <div
+                class="feedback-controls"
+                role="group"
+                aria-label="Break feedback history timeframe"
+            >
+                <button
+                    type="button"
+                    class="feedback-filter-btn"
+                    data-feedback-range="1"
+                    aria-pressed="false"
+                >
+                    Today
+                </button>
+
+                <button
+                    type="button"
+                    class="feedback-filter-btn"
+                    data-feedback-range="7"
+                    aria-pressed="false"
+                >
+                    7 Days
+                </button>
+
+                <div class="feedback-window-control" id="feedback-window-control">
+                    <button
+                        type="button"
+                        class="feedback-filter-btn active"
+                        data-feedback-range="21"
+                        aria-pressed="true"
+                    >
+                        21 Days
+                    </button>
+
+                    <button
+                        type="button"
+                        class="feedback-info-btn"
+                        id="feedback-info-btn"
+                        aria-label="Learn why feedback history includes 21 days"
+                        aria-expanded="false"
+                        aria-controls="feedback-info-popover"
+                        title="Why 21 days?"
+                    >
+                        i
+                    </button>
+
+                    <div
+                        class="feedback-info-popover hidden"
+                        id="feedback-info-popover"
+                        role="dialog"
+                        aria-label="Why 21 days"
+                        aria-hidden="true"
+                    >
+                        <div class="feedback-info-popover-header">
+                            <span class="feedback-info-popover-title">Why 21 Days?</span>
+                            <button
+                                type="button"
+                                class="feedback-info-close-btn"
+                                id="feedback-info-close-btn"
+                                aria-label="Close 21-day information"
+                            >
+                                ×
+                            </button>
+                        </div>
+                        <p class="feedback-info-popover-text">
+                            Your brain has the ability to adapt through neuroplasticity. Consistent healthy screen-break habits can support gradual behaviour change. Use these 21 days to build a healthier routine — progress takes time and varies for everyone.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- Feedback Analytics Summary -->
+            <div class="feedback-analytics-grid">
+
+                <div class="progress-item">
+                    <span class="progress-item-icon" aria-hidden="true">📝</span>
+                    <div>
+                        <span class="progress-item-label">Total Feedback</span>
+                        <strong id="feedback-total-count">0</strong>
+                    </div>
+                </div>
+
+                <div class="progress-item">
+                    <span class="progress-item-icon" aria-hidden="true">🌟</span>
+                    <div>
+                        <span class="progress-item-label">Positive (Good + Great)</span>
+                        <strong id="feedback-positive-pct">0%</strong>
+                    </div>
+                </div>
+
+                <div class="progress-item">
+                    <span class="progress-item-icon" aria-hidden="true">😮‍💨</span>
+                    <div>
+                        <span class="progress-item-label">Negative (Tired)</span>
+                        <strong id="feedback-negative-pct">0%</strong>
+                    </div>
+                </div>
+
+                <div class="progress-item">
+                    <span class="progress-item-icon" aria-hidden="true">🏆</span>
+                    <div>
+                        <span class="progress-item-label">Most Frequent</span>
+                        <strong id="feedback-most-frequent">—</strong>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- Feeling Counts Breakdown -->
+            <div class="feedback-counts-grid">
+
+                <div class="feedback-count-card feeling-card-tired">
+                    <span class="feedback-count-emoji" aria-hidden="true">😫</span>
+                    <span class="feedback-count-label">Tired</span>
+                    <strong class="feedback-count-value" id="feedback-count-tired">0</strong>
+                </div>
+
+                <div class="feedback-count-card feeling-card-okay">
+                    <span class="feedback-count-emoji" aria-hidden="true">😐</span>
+                    <span class="feedback-count-label">Okay</span>
+                    <strong class="feedback-count-value" id="feedback-count-okay">0</strong>
+                </div>
+
+                <div class="feedback-count-card feeling-card-good">
+                    <span class="feedback-count-emoji" aria-hidden="true">🙂</span>
+                    <span class="feedback-count-label">Good</span>
+                    <strong class="feedback-count-value" id="feedback-count-good">0</strong>
+                </div>
+
+                <div class="feedback-count-card feeling-card-great">
+                    <span class="feedback-count-emoji" aria-hidden="true">😄</span>
+                    <span class="feedback-count-label">Great</span>
+                    <strong class="feedback-count-value" id="feedback-count-great">0</strong>
+                </div>
+
+            </div>
+
+
+            <!-- Feeling Distribution Chart (Chart.js Pie / Bar) -->
+            <div class="feedback-chart-wrapper" id="feedback-chart-wrapper">
+                <div class="feedback-chart-header">
+                    <div class="feedback-chart-title-group">
+                        <h3 class="feedback-chart-title">Feeling Distribution</h3>
+                        <span class="feedback-chart-period" id="feedback-chart-period">Last 21 Days</span>
+                    </div>
+
+                    <div
+                        class="feedback-chart-type-toggle"
+                        role="group"
+                        aria-label="Feeling distribution chart type"
+                    >
+                        <button
+                            type="button"
+                            class="feedback-chart-type-btn active"
+                            data-chart-type="pie"
+                            aria-pressed="true"
+                        >
+                            Pie
+                        </button>
+                        <button
+                            type="button"
+                            class="feedback-chart-type-btn"
+                            data-chart-type="bar"
+                            aria-pressed="false"
+                        >
+                            Bar
+                        </button>
+                    </div>
+                </div>
+
+                <div class="feedback-chart-stage">
+                    <canvas
+                        id="feedback-distribution-chart"
+                        aria-label="Distribution of break feedback feelings"
+                    ></canvas>
+                    <div
+                        class="feedback-chart-empty hidden"
+                        id="feedback-chart-empty"
+                        aria-live="polite"
+                    >
+                        No break feedback submitted in the last 21 days yet.
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- Recent Feedback Records Table -->
+            <div class="feedback-table-wrapper">
+
+                <table class="feedback-table" id="feedback-history-table">
+
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Time</th>
+                            <th>Sl. No.</th>
+                            <th>Break Type</th>
+                            <th>Feeling</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="feedback-history-table-body">
+                        <tr>
+                            <td colspan="5">No break feedback submitted in the last 21 days.</td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- =====================================================
+             BREAK TYPES BREAKDOWN (AUTOMATIC VS. MANUAL)
+             ===================================================== -->
+        <section
+            class="break-types-section card"
+            id="break-types-section"
+            aria-labelledby="break-types-title"
+        >
+
+            <div class="card-header">
+
+                <div>
+                    <p class="card-eyebrow">
+                        BREAK HABITS
+                    </p>
+
+                    <h2 id="break-types-title">
+                        ⚖️ Break Types Breakdown
+                    </h2>
+
+                    <p class="card-description">
+                        Track automatic break adherence and manual break share across completed breaks.
+                    </p>
+                </div>
+
+                <div class="break-types-total">
+                    <span class="break-types-total-label">Completed Breaks</span>
+                    <strong id="break-types-total-count">0</strong>
+                </div>
+
+            </div>
+
+
+            <!-- Automatic vs Manual cards -->
+            <div class="break-types-grid">
+
+                <article class="break-type-card break-type-card-automatic">
+                    <div class="break-type-card-header">
+                        <span class="break-type-tag break-type-automatic">Automatic Adherence</span>
+                        <div class="break-type-metric-group">
+                            <span class="break-type-share" id="automatic-breaks-pct">0%</span>
+                            <span class="break-type-ratio" id="automatic-breaks-ratio">(0 / 0)</span>
+                        </div>
+                    </div>
+
+                    <strong class="break-type-count" id="automatic-breaks-count">0</strong>
+
+                    <p class="break-type-caption" id="automatic-breaks-caption">
+                        Completed automatic breaks out of eligible automatic break opportunities.
+                    </p>
+                </article>
+
+                <article class="break-type-card break-type-card-manual">
+                    <div class="break-type-card-header">
+                        <span class="break-type-tag break-type-manual">Manual Share</span>
+                        <div class="break-type-metric-group">
+                            <span class="break-type-share" id="manual-breaks-pct">0%</span>
+                            <span class="break-type-ratio" id="manual-breaks-ratio">(0 / 0)</span>
+                        </div>
+                    </div>
+
+                    <strong class="break-type-count" id="manual-breaks-count">0</strong>
+
+                    <p class="break-type-caption" id="manual-breaks-caption">
+                        Completed manual breaks out of total completed breaks (automatic + manual).
+                    </p>
+                </article>
+
+            </div>
+
+
+            <!-- Visual split bar -->
+            <div class="break-types-bar-wrapper">
+                <div
+                    class="break-types-bar-track"
+                    role="img"
+                    id="break-types-bar-track"
+                    aria-label="Automatic break adherence and manual break share"
+                >
+                    <div
+                        class="break-types-bar-segment break-types-bar-automatic"
+                        id="break-types-bar-automatic"
+                        style="width: 0%;"
+                    ></div>
+                    <div
+                        class="break-types-bar-segment break-types-bar-manual"
+                        id="break-types-bar-manual"
+                        style="width: 0%;"
+                    ></div>
+                </div>
+
+                <p class="break-types-insight" id="break-types-insight">
+                    Complete an automatic or manual break to analyze your break-taking habits.
+                </p>
+            </div>
+
+        </section>
+
+        <!-- =====================================================
+             FOCUS HEALTH + WELLNESS TIP
+             ===================================================== -->
+        <section
+            class="insights-section"
+            aria-label="Focus health and wellness"
+        >
+
+            <div class="insights-grid">
+
+                <!-- Focus Health -->
+                <article
+                    class="focus-health-card card"
+                    id="focus-health-card"
+                >
+
+                    <div class="card-header">
+
+                        <div>
+                            <p class="card-eyebrow">
+                                PRODUCTIVITY INSIGHT
+                            </p>
+
+                            <h2>
+                                🧠 Focus Health
+                            </h2>
+                        </div>
+
+                    </div>
+
+
+                    <div class="focus-health-content">
+
+                        <div class="focus-health-score-wrapper">
+
+                            <strong
+                                class="focus-health-score"
+                                id="focus-health-score"
+                            >
+                                0
+                            </strong>
+
+                            <span class="score-max">
+                                / 100
+                            </span>
+
+                        </div>
+
+
+                        <!-- Focus Health progress -->
+                        <div class="health-progress-wrapper">
+
+                            <div
+                                class="progress-track"
+                                role="progressbar"
+                                aria-valuemin="0"
+                                aria-valuemax="100"
+                                aria-valuenow="0"
+                                aria-label="Focus Health progress"
+                            >
+                                <div
+                                    class="progress-fill"
+                                    id="focus-health-progress"
+                                    style="width: 0%;"
+                                ></div>
+                            </div>
+
+                        </div>
+
+
+                        <p class="card-description">
+                            Based on your focus sessions and break adherence.
+                        </p>
+
+                        <p class="metric-disclaimer">
+                            This is a productivity and break-adherence
+                            indicator, not a medical diagnosis or medical score.
+                        </p>
+
+                    </div>
+
+                </article>
+
+
+                <!-- Wellness Tip -->
+                <article
+                    class="wellness-tip-card card"
+                    id="wellness-tip-card"
+                >
+
+                    <div class="card-header">
+
+                        <div>
+                            <p class="card-eyebrow">
+                                DAILY WELLNESS
+                            </p>
+
+                            <h2>
+                                💡 Today's Wellness Tip
+                            </h2>
+                        </div>
+
+                    </div>
+
+                    <div class="wellness-tip-content">
+
+                        <p id="wellness-tip">
+                            Remember to relax your shoulders and avoid leaning
+                            toward the screen.
+                        </p>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             TODAY'S PROGRESS
+             ===================================================== -->
+        <section
+            class="progress-section card"
+            id="today-progress"
+            aria-labelledby="today-progress-title"
+        >
+
+            <div class="progress-section-header">
+
+                <div>
+                    <p class="card-eyebrow">
+                        DAILY OVERVIEW
+                    </p>
+
+                    <h2 id="today-progress-title">
+                        TODAY'S PROGRESS
+                    </h2>
+                </div>
+
+                <span
+                    class="progress-percentage"
+                    id="today-progress-percentage"
+                >
+                    0%
+                </span>
+
+            </div>
+
+
+            <!-- Overall progress bar -->
+            <div class="today-progress-bar">
+
+                <div
+                    class="today-progress-track"
+                    role="progressbar"
+                    aria-valuemin="0"
+                    aria-valuemax="100"
+                    aria-valuenow="0"
+                    aria-label="Today's break adherence progress"
+                >
+
+                    <div
+                        class="today-progress-fill"
+                        id="today-progress-fill"
+                        style="width: 0%;"
+                    ></div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Progress details -->
+            <div class="progress-details">
+
+                <div class="progress-item">
+
+                    <span
+                        class="progress-item-icon"
+                        aria-hidden="true"
+                    >
+                        🔥
+                    </span>
+
+                    <div>
+                        <span class="progress-item-label">
+                            Sessions
+                        </span>
+
+                        <strong id="progress-sessions">
+                            0
+                        </strong>
+                    </div>
+
+                </div>
+
+
+                <div class="progress-item">
+
+                    <span
+                        class="progress-item-icon"
+                        aria-hidden="true"
+                    >
+                        👁️
+                    </span>
+
+                    <div>
+                        <span class="progress-item-label">
+                            Breaks
+                        </span>
+
+                        <strong id="progress-breaks">
+                            0
+                        </strong>
+                    </div>
+
+                </div>
+
+
+                <div class="progress-item">
+
+                    <span
+                        class="progress-item-icon"
+                        aria-hidden="true"
+                    >
+                        ⏱️
+                    </span>
+
+                    <div>
+                        <span class="progress-item-label">
+                            Focus Minutes
+                        </span>
+
+                        <strong id="progress-focus-minutes">
+                            0
+                        </strong>
+                    </div>
+
+                </div>
+
+
+                <div class="progress-item">
+
+                    <span
+                        class="progress-item-icon"
+                        aria-hidden="true"
+                    >
+                        📈
+                    </span>
+
+                    <div>
+                        <span class="progress-item-label">
+                            Break Adherence
+                        </span>
+
+                        <strong id="progress-break-adherence">
+                            0%
+                        </strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =========================================================
+         BREAK NOTIFICATION MODAL (20-SECOND RESET)
+         ========================================================= -->
+    <div
+        class="modal hidden"
+        id="break-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="break-modal-title"
+        aria-describedby="break-modal-description"
+        aria-hidden="true"
+    >
+
+        <div class="modal-overlay" data-modal-close="true"></div>
+
+        <div class="modal-container break-modal-container">
+
+            <!-- Header + Persistent Countdown -->
+            <div class="break-modal-top">
+
+                <div class="modal-header break-modal-header">
+
+                    <span
+                        class="modal-icon break-modal-icon"
+                        aria-hidden="true"
+                    >
+                        🧘
+                    </span>
+
+                    <div class="break-modal-heading">
+
+                        <p class="modal-eyebrow" id="break-modal-eyebrow">
+                            20-SECOND RESET
+                        </p>
+
+                        <h2 id="break-modal-title">
+                            BREAK TIME!
+                        </h2>
+
+                        <p
+                            class="break-modal-subtitle"
+                            id="break-modal-description"
+                        >
+                            You've completed 20 minutes of screen time.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- Break countdown -->
+                <div
+                    class="break-countdown"
+                    aria-live="assertive"
+                    aria-label="Break countdown"
+                >
+
+                    <span id="break-timer">
+                        00:20
+                    </span>
+
+                    <small>
+                        remaining
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <!-- Calming 20-second progress track -->
+            <div
+                class="break-progress-track"
+                role="progressbar"
+                id="break-progress-bar"
+                aria-label="20-second reset progress"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="0"
+            >
+                <div
+                    class="break-progress-fill"
+                    id="break-progress-fill"
+                ></div>
+            </div>
+
+
+            <div class="modal-body break-modal-body">
+
+                <!-- Primary Focus: Single 20-Second Reset Activity -->
+                <section
+                    class="reset-spotlight"
+                    id="reset-spotlight"
+                    data-activity="eye-rest"
+                    aria-live="polite"
+                    aria-labelledby="reset-spotlight-title"
+                >
+
+                    <div
+                        class="reset-spotlight-orb"
+                        aria-hidden="true"
+                    >
+                        <span
+                            class="reset-spotlight-ring"
+                            aria-hidden="true"
+                        ></span>
+                        <span
+                            class="reset-spotlight-icon"
+                            id="reset-spotlight-icon"
+                        >
+                            👁️
+                        </span>
+                    </div>
+
+                    <div class="reset-spotlight-content">
+
+                        <p
+                            class="reset-spotlight-meta"
+                            id="reset-spotlight-step"
+                        >
+                            SUGGESTED RESET &middot; 20 SECONDS
+                        </p>
+
+                        <h3
+                            class="reset-spotlight-title"
+                            id="reset-spotlight-title"
+                        >
+                            Rest Your Eyes
+                        </h3>
+
+                        <p
+                            class="reset-spotlight-instruction"
+                            id="reset-spotlight-instruction"
+                        >
+                            Look away from your screen and focus on a distant object. Blink naturally.
+                        </p>
+
+                        <p
+                            class="reset-spotlight-tip"
+                            id="reset-spotlight-tip"
+                        >
+                            Tip: Give your eyes a moment away from nearby screens.
+                        </p>
+
+                        <a
+                            class="reset-learn-more-link reset-spotlight-link"
+                            id="reset-spotlight-link"
+                            href="https://www.google.com/search?q=how%20to%20rest%20your%20eyes%20during%20screen%20breaks"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="Learn more about Rest Your Eyes (opens in a new tab)"
+                        >
+                            <span>Learn more</span>
+                            <span aria-hidden="true">↗</span>
+                        </a>
+
+                    </div>
+
+                </section>
+
+
+                <!-- Reset Type Chooser (One Activity Per Break) -->
+                <section
+                    class="reset-guide"
+                    aria-labelledby="reset-guide-title"
+                >
+
+                    <div class="reset-guide-header">
+                        <p class="reset-guide-label" id="reset-guide-title">
+                            CHOOSE A RESET ACTIVITY
+                        </p>
+                        <span class="reset-guide-total">
+                            Switch anytime without resetting timer
+                        </span>
+                    </div>
+
+                    <div class="reset-info-banner" role="note">
+                        <span class="reset-info-icon" aria-hidden="true">
+                            <svg
+                                viewBox="0 0 24 24"
+                                width="15"
+                                height="15"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2.1"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                            >
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <line x1="12" y1="16" x2="12" y2="12"></line>
+                                <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                            </svg>
+                        </span>
+                        <p class="reset-info-text">
+                            Choose one activity for your break. These four wellness activities are alternatives. Select any one that suits you during your 20-second reset. You don't need to complete all four.
+                        </p>
+                    </div>
+
+                    <div
+                        class="reset-choices"
+                        id="reset-chooser"
+                        role="radiogroup"
+                        aria-label="Choose a reset activity"
+                    >
+
+                        <!-- Option 1: Rest Your Eyes -->
+                        <div
+                            class="reset-choice-card is-selected is-suggested"
+                            data-reset-card="0"
+                            data-reset-type="eye-rest"
+                        >
+                            <button
+                                type="button"
+                                class="reset-choice-btn"
+                                data-reset-index="0"
+                                data-reset-choice="eye-rest"
+                                role="radio"
+                                aria-checked="true"
+                            >
+                                <span
+                                    class="reset-choice-icon"
+                                    data-tooltip="Helps ease eye strain"
+                                    aria-hidden="true"
+                                >
+                                    👁️
+                                </span>
+                                <span class="reset-choice-label">
+                                    Rest Your Eyes
+                                </span>
+                                <span
+                                    class="reset-suggested-badge"
+                                    aria-hidden="true"
+                                >
+                                    Suggested
+                                </span>
+                            </button>
+
+                            <a
+                                class="reset-learn-more-link reset-choice-link"
+                                href="https://www.google.com/search?q=how%20to%20rest%20your%20eyes%20during%20screen%20breaks"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label="Learn more about Rest Your Eyes (opens in a new tab)"
+                            >
+                                <span>Learn more</span>
+                                <span aria-hidden="true">↗</span>
+                            </a>
+                        </div>
+
+
+                        <!-- Option 2: Move Your Neck -->
+                        <div
+                            class="reset-choice-card"
+                            data-reset-card="1"
+                            data-reset-type="neck-reset"
+                        >
+                            <button
+                                type="button"
+                                class="reset-choice-btn"
+                                data-reset-index="1"
+                                data-reset-choice="neck-reset"
+                                role="radio"
+                                aria-checked="false"
+                            >
+                                <span
+                                    class="reset-choice-icon"
+                                    data-tooltip="Gently loosens neck stiffness"
+                                    aria-hidden="true"
+                                >
+                                    ↔️
+                                </span>
+                                <span class="reset-choice-label">
+                                    Move Your Neck
+                                </span>
+                                <span
+                                    class="reset-suggested-badge"
+                                    aria-hidden="true"
+                                >
+                                    Suggested
+                                </span>
+                            </button>
+
+                            <a
+                                class="reset-learn-more-link reset-choice-link"
+                                href="https://www.google.com/search?q=gentle%20neck%20movements%20and%20desk%20posture"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label="Learn more about Move Your Neck (opens in a new tab)"
+                            >
+                                <span>Learn more</span>
+                                <span aria-hidden="true">↗</span>
+                            </a>
+                        </div>
+
+
+                        <!-- Option 3: Relax Your Shoulders -->
+                        <div
+                            class="reset-choice-card"
+                            data-reset-card="2"
+                            data-reset-type="shoulder-reset"
+                        >
+                            <button
+                                type="button"
+                                class="reset-choice-btn"
+                                data-reset-index="2"
+                                data-reset-choice="shoulder-reset"
+                                role="radio"
+                                aria-checked="false"
+                            >
+                                <span
+                                    class="reset-choice-icon"
+                                    data-tooltip="Supports relaxed posture"
+                                    aria-hidden="true"
+                                >
+                                    🧘
+                                </span>
+                                <span class="reset-choice-label">
+                                    Relax Your Shoulders
+                                </span>
+                                <span
+                                    class="reset-suggested-badge"
+                                    aria-hidden="true"
+                                >
+                                    Suggested
+                                </span>
+                            </button>
+
+                            <a
+                                class="reset-learn-more-link reset-choice-link"
+                                href="https://www.google.com/search?q=gentle%20shoulder%20rolls%20and%20shoulder%20relaxation%20exercises"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label="Learn more about Relax Your Shoulders (opens in a new tab)"
+                            >
+                                <span>Learn more</span>
+                                <span aria-hidden="true">↗</span>
+                            </a>
+                        </div>
+
+
+                        <!-- Option 4: Breathe & Reset -->
+                        <div
+                            class="reset-choice-card"
+                            data-reset-card="3"
+                            data-reset-type="breathing-reset"
+                        >
+                            <button
+                                type="button"
+                                class="reset-choice-btn"
+                                data-reset-index="3"
+                                data-reset-choice="breathing-reset"
+                                role="radio"
+                                aria-checked="false"
+                            >
+                                <span
+                                    class="reset-choice-icon"
+                                    data-tooltip="Encourages a calm reset"
+                                    aria-hidden="true"
+                                >
+                                    😌
+                                </span>
+                                <span class="reset-choice-label">
+                                    Breathe &amp; Reset
+                                </span>
+                                <span
+                                    class="reset-suggested-badge"
+                                    aria-hidden="true"
+                                >
+                                    Suggested
+                                </span>
+                            </button>
+
+                            <a
+                                class="reset-learn-more-link reset-choice-link"
+                                href="https://www.google.com/search?q=short%20breathing%20and%20relaxation%20exercises"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label="Learn more about Breathe &amp; Reset (opens in a new tab)"
+                            >
+                                <span>Learn more</span>
+                                <span aria-hidden="true">↗</span>
+                            </a>
+                        </div>
+
+                    </div>
+
+                    <p
+                        class="reset-offline-message hidden"
+                        id="reset-offline-message"
+                        role="status"
+                        aria-live="polite"
+                    >
+                        Internet connection required to search.
+                    </p>
+
+                </section>
+
+            </div>
+
+
+            <!-- Break controls -->
+            <div class="modal-actions break-modal-actions">
+
+                <div
+                    class="break-postpone-actions"
+                    id="break-postpone-actions"
+                    role="group"
+                    aria-label="Postpone break options"
+                >
+                    <button
+                        type="button"
+                        id="postpone-2-btn"
+                        class="btn btn-secondary"
+                        data-postpone-minutes="2"
+                    >
+                        Postpone 2 Minutes
+                    </button>
+
+                    <button
+                        type="button"
+                        id="postpone-5-btn"
+                        class="btn btn-secondary"
+                        data-postpone-minutes="5"
+                    >
+                        Postpone 5 Minutes
+                    </button>
+                </div>
+
+                <button
+                    type="button"
+                    id="skip-break-btn"
+                    class="btn btn-ghost"
+                >
+                    Skip Break
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================================================
+         BREAK COMPLETE / FEELING FEEDBACK
+         ========================================================= -->
+    <div
+        class="modal hidden"
+        id="break-complete-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="break-complete-title"
+        aria-describedby="break-complete-description"
+        aria-hidden="true"
+    >
+
+        <div class="modal-overlay" data-modal-close="true"></div>
+
+        <div class="modal-container feedback-modal">
+
+            <button
+                type="button"
+                id="close-feedback-btn"
+                class="modal-close-btn"
+                aria-label="Close feedback modal"
+                title="Close and return to dashboard"
+            >
+                <span aria-hidden="true">&times;</span>
+            </button>
+
+            <div class="feedback-header">
+
+                <span
+                    class="feedback-success-icon"
+                    aria-hidden="true"
+                >
+                    ✅
+                </span>
+
+                <h2 id="break-complete-title">
+                    BREAK COMPLETE
+                </h2>
+
+                <p id="break-complete-description">
+                    Nice work. Your break has been recorded.
+                </p>
+
+            </div>
+
+
+            <!-- Feeling feedback -->
+            <form
+                class="break-quality-form"
+                id="break-quality"
+            >
+
+                <fieldset>
+
+                    <legend>
+                        How do you feel? (Optional)
+                    </legend>
+
+                    <div
+                        class="feeling-options"
+                        id="feeling-options"
+                        role="radiogroup"
+                        aria-label="How do you feel after the break?"
+                    >
+
+                        <!-- Feeling: tired -->
+                        <button
+                            type="button"
+                            class="feeling-option"
+                            id="feeling-tired"
+                            data-feeling="tired"
+                            role="radio"
+                            aria-checked="false"
+                            aria-label="Tired"
+                        >
+                            😫
+                            <span>Tired</span>
+                        </button>
+
+
+                        <!-- Feeling: neutral -->
+                        <button
+                            type="button"
+                            class="feeling-option"
+                            id="feeling-neutral"
+                            data-feeling="neutral"
+                            role="radio"
+                            aria-checked="false"
+                            aria-label="Neutral"
+                        >
+                            😐
+                            <span>Okay</span>
+                        </button>
+
+
+                        <!-- Feeling: good -->
+                        <button
+                            type="button"
+                            class="feeling-option"
+                            id="feeling-good"
+                            data-feeling="good"
+                            role="radio"
+                            aria-checked="false"
+                            aria-label="Good"
+                        >
+                            🙂
+                            <span>Good</span>
+                        </button>
+
+
+                        <!-- Feeling: great -->
+                        <button
+                            type="button"
+                            class="feeling-option"
+                            id="feeling-great"
+                            data-feeling="great"
+                            role="radio"
+                            aria-checked="false"
+                            aria-label="Great"
+                        >
+                            😄
+                            <span>Great</span>
+                        </button>
+
+                    </div>
+
+                </fieldset>
+
+
+                <div class="feedback-form-actions">
+                    <button
+                        type="submit"
+                        id="submit-feeling-btn"
+                        class="btn btn-secondary"
+                    >
+                        Submit
+                    </button>
+
+                    <button
+                        type="button"
+                        id="skip-feedback-btn"
+                        class="btn btn-ghost"
+                    >
+                        Skip Feedback
+                    </button>
+                </div>
+
+                <p
+                    class="feedback-status-message hidden"
+                    id="feedback-status-message"
+                    role="status"
+                    aria-live="polite"
+                ></p>
+
+            </form>
+
+
+            <!-- Resume focus -->
+            <div class="resume-section">
+
+                <p>
+                    Ready to focus again?
+                </p>
+
+                <button
+                    type="button"
+                    id="resume-btn"
+                    class="btn btn-primary"
+                >
+                    <span aria-hidden="true">▶</span>
+                    Resume Focus
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================================================
+         TESTING NOTE MODAL
+         ========================================================= -->
+    <div
+        class="modal hidden"
+        id="testing-note-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="testing-note-title"
+        aria-hidden="true"
+    >
+
+        <div class="modal-overlay" data-modal-close="true"></div>
+
+        <div class="modal-container testing-note-modal-container">
+
+            <button
+                type="button"
+                id="close-testing-note-btn"
+                class="modal-close-btn"
+                aria-label="Close testing note"
+                title="Close testing note"
+            >
+                &times;
+            </button>
+
+            <div class="modal-header testing-note-modal-header">
+
+                <span class="testing-note-modal-icon" aria-hidden="true">
+                    <svg
+                        viewBox="0 0 24 24"
+                        width="22"
+                        height="22"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2.2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    >
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="12" y1="16" x2="12" y2="12"></line>
+                        <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                    </svg>
+                </span>
+
+                <div>
+                    <h2 id="testing-note-title">
+                        TESTING NOTE
+                    </h2>
+                </div>
+
+            </div>
+
+            <div class="modal-body testing-note-modal-body">
+                <p>
+                    For demonstration and functional testing, a temporary 2-minute focus session and 20-second break duration are being used to verify the timer, automatic and manual break transitions, feedback submission, and progress tracking.
+                </p>
+
+                <p>
+                    The intended normal application configuration is a 20-minute focus session followed by a 20-second wellness break.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================================================
+         SETTINGS MODAL
+         ========================================================= -->
+    <div
+        class="modal hidden"
+        id="settings-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="settings-modal-title"
+        aria-hidden="true"
+    >
+
+        <div class="modal-overlay" data-modal-close="true"></div>
+
+        <div class="modal-container settings-modal-container">
+
+            <button
+                type="button"
+                id="close-settings-btn"
+                class="modal-close-btn"
+                aria-label="Close settings"
+                title="Close settings"
+            >
+                &times;
+            </button>
+
+            <div class="modal-header settings-modal-header">
+
+                <span class="settings-modal-icon" aria-hidden="true">
+                    ⚙️
+                </span>
+
+                <div>
+                    <p class="modal-eyebrow">
+                        PREFERENCES
+                    </p>
+                    <h2 id="settings-modal-title">
+                        SETTINGS
+                    </h2>
+                </div>
+
+            </div>
+
+            <div class="modal-body settings-modal-body">
+
+                <!-- Sound Setting -->
+                <section class="settings-group" aria-labelledby="settings-sound-heading">
+                    <h3 class="settings-group-title" id="settings-sound-heading">
+                        Sound
+                    </h3>
+
+                    <div class="settings-row">
+                        <div class="settings-row-info">
+                            <span class="settings-row-label" id="settings-sound-label">
+                                Break notification sound
+                            </span>
+                            <p class="settings-row-desc">
+                                Play an audio chime when a break begins. Visual reminders stay active when muted.
+                            </p>
+                        </div>
+
+                        <div class="settings-switch-wrap">
+                            <span class="settings-switch-state" id="settings-sound-state">
+                                On
+                            </span>
+                            <button
+                                type="button"
+                                id="settings-sound-toggle"
+                                class="settings-switch"
+                                role="switch"
+                                aria-checked="true"
+                                aria-labelledby="settings-sound-label"
+                            >
+                                <span class="settings-switch-thumb" aria-hidden="true"></span>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Appearance Setting -->
+                <section class="settings-group" aria-labelledby="settings-appearance-heading">
+                    <h3 class="settings-group-title" id="settings-appearance-heading">
+                        Appearance
+                    </h3>
+
+                    <div class="settings-row settings-row-stacked">
+                        <div class="settings-row-info">
+                            <span class="settings-row-label">
+                                Theme
+                            </span>
+                            <p class="settings-row-desc">
+                                Choose your preferred FocusGuard colour theme.
+                            </p>
+                        </div>
+
+                        <div
+                            class="settings-theme-selector"
+                            role="radiogroup"
+                            aria-label="Theme appearance"
+                        >
+                            <button
+                                type="button"
+                                id="settings-theme-light"
+                                class="settings-theme-option is-selected"
+                                data-theme-choice="light"
+                                role="radio"
+                                aria-checked="true"
+                            >
+                                <span aria-hidden="true">☀️</span>
+                                <span>Light</span>
+                            </button>
+
+                            <button
+                                type="button"
+                                id="settings-theme-dark"
+                                class="settings-theme-option"
+                                data-theme-choice="dark"
+                                role="radio"
+                                aria-checked="false"
+                            >
+                                <span aria-hidden="true">🌙</span>
+                                <span>Dark</span>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Timer Durations -->
+                <section class="settings-group" aria-labelledby="settings-durations-heading">
+                    <h3 class="settings-group-title" id="settings-durations-heading">
+                        Timer Durations
+                    </h3>
+
+                    <form
+                        id="settings-durations-form"
+                        class="settings-durations-form"
+                        novalidate
+                    >
+                        <div class="settings-durations-grid">
+                            <div class="settings-duration-field">
+                                <label
+                                    class="settings-duration-label"
+                                    for="settings-focus-duration"
+                                >
+                                    Focus Duration
+                                </label>
+                                <div class="settings-select-wrap">
+                                    <select
+                                        id="settings-focus-duration"
+                                        name="focusDuration"
+                                        class="settings-select"
+                                        aria-label="Focus Duration"
+                                    >
+                                        <option value="" disabled hidden>2 minutes (Demo default)</option>
+                                        <option value="300">5 minutes</option>
+                                        <option value="600">10 minutes</option>
+                                        <option value="900">15 minutes</option>
+                                        <option value="1200">20 minutes (recommended)</option>
+                                        <option value="1500">25 minutes</option>
+                                        <option value="1800">30 minutes</option>
+                                        <option value="2700">45 minutes</option>
+                                        <option value="3600">60 minutes</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="settings-duration-field">
+                                <label
+                                    class="settings-duration-label"
+                                    for="settings-break-duration"
+                                >
+                                    Break Duration
+                                </label>
+                                <div class="settings-select-wrap">
+                                    <select
+                                        id="settings-break-duration"
+                                        name="breakDuration"
+                                        class="settings-select"
+                                        aria-label="Break Duration"
+                                    >
+                                        <option value="10">10 seconds</option>
+                                        <option value="20">20 seconds (recommended)</option>
+                                        <option value="30">30 seconds</option>
+                                        <option value="60">1 minute</option>
+                                        <option value="120">2 minutes</option>
+                                        <option value="300">5 minutes</option>
+                                        <option value="600">10 minutes</option>
+                                        <option value="900">15 minutes</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="settings-durations-actions">
+                            <button
+                                type="submit"
+                                id="settings-save-btn"
+                                class="btn btn-primary settings-save-btn"
+                            >
+                                Save Changes
+                            </button>
+                            <p
+                                class="settings-save-status hidden"
+                                id="settings-save-status"
+                                role="status"
+                                aria-live="polite"
+                            ></p>
+                        </div>
+                    </form>
+
+                    <p
+                        class="settings-duration-note"
+                        id="settings-duration-note"
+                    >
+                        Active timer: 2 minutes focus / 20 seconds break. Changes apply safely to the next session.
+                    </p>
+                </section>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================================================
+         AUDIO NOTIFICATION
+         ========================================================= -->
+    <audio
+        id="audio-notification"
+        preload="auto"
+        aria-label="FocusGuard break notification"
+    >
+        <source src="assets/notification.wav" type="audio/wav">
+    </audio>
+
+
+    <!-- =========================================================
+         JAVASCRIPT
+         ========================================================= -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+    <script src="focusguard_progress_history.js"></script>
+</body>
+</html>

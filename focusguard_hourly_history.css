@@ -1,0 +1,61 @@
+/* =========================================================
+   FOCUSGUARD - HOURLY HISTORY VIEW CONTROLS
+   Add this CSS to style.css
+   ========================================================= */
+
+.history-view-controls {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.history-view-filter {
+    border: 1px solid #e5e7ef;
+    background: #f8f9fc;
+    color: #687086;
+
+    padding: 8px 14px;
+    border-radius: 8px;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        color 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.history-view-filter:hover {
+    transform: translateY(-1px);
+}
+
+.history-view-filter:focus-visible {
+    outline: 3px solid rgba(91, 92, 226, 0.2);
+    outline-offset: 2px;
+}
+
+.history-view-filter.active {
+    background: #5b5ce2;
+    color: #ffffff;
+    border-color: #5b5ce2;
+}
+
+
+/* Mobile */
+
+@media (max-width: 600px) {
+
+    .history-view-controls {
+        overflow-x: auto;
+        padding-bottom: 2px;
+    }
+
+    .history-view-filter {
+        white-space: nowrap;
+    }
+
+}
